@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - SRM AP Portal</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+    <!-- Create dashboard.css separately if needed, but for now style.css handles most -->
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <img src="images/logo.png" alt="Logo" class="logo-img">
+            SRM AP Student Portal
+        </a>
+        <div class="nav-links">
+            <span id="userName" style="margin-right: 20px; font-weight: bold;"></span>
+            <button id="logoutBtn" class="btn btn-outline">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h2>Attendance Summary</h2>
+        <div id="attendanceAlerts"></div>
+        <div class="dashboard-grid" id="attendanceGrid">
+            <!-- Attendance cards loaded here -->
+        </div>
+
+        <h2 style="margin-top: 2rem;">Marks & Performance</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Exam</th>
+                        <th>Marks</th>
+                        <th>Percentage</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody id="marksTableBody">
+                    <!-- Marks rows loaded here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/dashboard-student.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - SRM AP Portal</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <img src="images/logo.png" alt="Logo" class="logo-img">
+            SRM AP Teacher Portal
+        </a>
+        <div class="nav-links">
+            <span id="userName" style="margin-right: 20px; font-weight: bold;"></span>
+            <button id="logoutBtn" class="btn btn-outline">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="dashboard-grid">
+            <div class="stat-card" style="cursor: pointer;" onclick="showSection('attendance')">
+                <h3>📅</h3>
+                <p>Mark Attendance</p>
+            </div>
+            <div class="stat-card" style="cursor: pointer;" onclick="showSection('marks')">
+                <h3>📝</h3>
+                <p>Enter Marks</p>
+            </div>
+        </div>
+
+        <!-- Attendance Section -->
+        <div id="attendanceSection" class="section-card">
+            <h2>Mark Attendance</h2>
+            <form id="attendanceForm">
+                <div class="form-group">
+                    <label>Subject</label>
+                    <select id="attSubject" class="form-control" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Date</label>
+                    <input type="date" id="attDate" class="form-control" required>
+                </div>
+
+                <h3 style="margin: 1rem 0;">Students</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Present?</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attStudentList">
+                            <!-- Loaded via JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">Submit Attendance</button>
+            </form>
+        </div>
+
+        <!-- Marks Section -->
+        <div id="marksSection" class="section-card" style="display: none;">
+            <h2>Enter Marks</h2>
+            <form id="marksForm">
+                <div class="form-group">
+                    <label>Subject</label>
+                    <select id="markSubject" class="form-control" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Exam Name (e.g., Midterm, Final)</label>
+                    <input type="text" id="markExam" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Total Marks</label>
+                    <input type="number" id="markTotal" class="form-control" value="100" required>
+                </div>
+
+                <h3 style="margin: 1rem 0;">Students</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Marks Obtained</th>
+                            </tr>
+                        </thead>
+                        <tbody id="markStudentList">
+                            <!-- Loaded via JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <button type="submit" class="btn btn-primary" style="margin-top: 1rem;">Submit Marks</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/dashboard-teacher.js"></script>
+</body>
+
+</html>

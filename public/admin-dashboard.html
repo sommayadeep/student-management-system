@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SRM AP Portal</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <img src="images/logo.png" alt="Logo" class="logo-img">
+            SRM AP Admin Portal
+        </a>
+        <div class="nav-links">
+            <span id="userName" style="margin-right: 20px; font-weight: bold;"></span>
+            <button id="logoutBtn" class="btn btn-outline">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Quick Stats -->
+        <div class="dashboard-grid" id="statsGrid">
+            <!-- Loaded via JS -->
+        </div>
+
+        <!-- Student Reports -->
+        <h2 style="margin-top: 2rem;">Student Reports</h2>
+
+        <div class="form-group" style="margin: 1rem 0; display: flex; gap: 10px;">
+            <input type="text" id="searchInput" class="form-control" placeholder="Search by name..."
+                style="max-width: 300px;">
+            <button id="filterLowAtt" class="btn btn-outline">Low Attendance (<75%)< /button>
+                    <button id="filterFail" class="btn btn-outline">Failing Grades</button>
+                    <button id="resetFilters" class="btn btn-primary">Reset</button>
+                    <button id="seedDataBtn" class="btn btn-outline" style="margin-left: auto;">Seed Subjects</button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Overall Attendance</th>
+                        <th>Failed Subjects</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="reportTableBody">
+                    <!-- Report rows here -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/dashboard-admin.js"></script>
+</body>
+
+</html>
