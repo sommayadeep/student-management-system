@@ -4,10 +4,18 @@ const requiredOrigin = 'http://localhost:3000';
 if (window.location.origin !== requiredOrigin) {
     // If we are on 127.0.0.1 or port 5500 or file://, redirect immediately
     let cleanPath = window.location.pathname;
-    if (cleanPath.startsWith('/public/')) {
-        cleanPath = cleanPath.replace('/public/', '/');
-    }
-    window.location.href = requiredOrigin + cleanPath;
+
+    // Fix for VS Code Live Server serving from parent folder
+    // e.g., /student%20management%20system/public/index.html -> /index.html
+    const publicIndex = cleanPath.indexOf('/public/');
+    console.log('[Auth] Original Path:', cleanPath);
+
+    // FORCE REDIRECT TO HOME PAGE to avoid confusion where VS Code opens the current file (e.g. signup.html)
+    // The user wants to see the "Front Page" first.
+    cleanPath = '/index.html';
+
+    console.log('[Auth] Redirecting to:', requiredOrigin + cleanPath);
+    window.location.href = requiredOrigin + cleanPath + '?t=' + Date.now();
 }
 
 // Check if running via file:// protocol (Double check, though previous block handles it)
