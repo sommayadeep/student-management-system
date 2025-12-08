@@ -1,11 +1,4 @@
-// Ensure we are running on localhost:3000
-if (window.location.port !== '3000' && window.location.hostname !== 'localhost') {
-    let cleanPath = window.location.pathname;
-    if (cleanPath.startsWith('/public/')) {
-        cleanPath = cleanPath.replace('/public/', '/');
-    }
-    window.location.href = 'http://localhost:3000' + cleanPath;
-}
+// Main Logic (Cleaned of localhost restrictions)
 
 async function checkAuth(requiredRole) {
     try {
