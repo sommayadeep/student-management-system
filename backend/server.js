@@ -6,7 +6,7 @@ const db = require('./database'); // This initializes the DB
 const authRoutes = require('./routes/auth');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 // Session Setup - MUST be first for credentials to work
 app.use(session({
